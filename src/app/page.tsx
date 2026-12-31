@@ -782,23 +782,38 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-zinc-950 text-zinc-500 py-16 px-4 sm:px-6 lg:px-8 text-xs border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <a href="#home" onClick={handleLogoClick} className="hover:opacity-90 transition-opacity">
+      <footer className="bg-zinc-950 text-zinc-400 pt-12 pb-8 px-4 sm:px-6 lg:px-8 text-xs border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-8">
+          <a href="#home" onClick={handleLogoClick} className="shrink-0 whitespace-nowrap hover:opacity-90 transition-opacity">
             <Logo size={42} showText={true} textColor="light" brandName={site.brandName} subtitle={site.logoSubtitle} />
           </a>
           
-          <div className="flex gap-6 text-zinc-400 font-bold uppercase tracking-wider text-[10px]">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-zinc-300 font-bold uppercase tracking-wider text-[11px] whitespace-nowrap">
             <a href="#home" className="hover:text-red-500 transition-colors">{t.home}</a>
             <a href="#solutions" className="hover:text-red-500 transition-colors">{t.solutions}</a>
             <a href="#catalog" className="hover:text-red-500 transition-colors">{t.catalog}</a>
             <a href="#about" className="hover:text-red-500 transition-colors">{t.about}</a>
             <a href="#contact" className="hover:text-red-500 transition-colors">{t.contact}</a>
           </div>
+        </div>
 
-          <div className="text-zinc-650 text-center md:text-right leading-relaxed">
+        {/* Bottom bar: end padding on large screens keeps the badge clear of the scroll-to-top button */}
+        <div className="max-w-7xl mx-auto mt-10 pt-6 pb-14 lg:pb-0 lg:pe-16 border-t border-zinc-800 flex flex-col lg:flex-row justify-between items-center gap-6">
+          <p className="text-center lg:text-start leading-relaxed">
             &copy; {new Date().getFullYear()} {t.footerText}
-          </div>
+          </p>
+          <a
+            href="https://buglesscode.in/"
+            target="_blank"
+            rel="noopener"
+            className="group shrink-0 inline-flex items-center gap-2.5 rounded-full border border-zinc-800 bg-zinc-900 py-1.5 ps-1.5 pe-4 whitespace-nowrap hover:border-zinc-600 transition-colors"
+          >
+            <img src="/buglesscode.png" alt="" width={28} height={28} loading="lazy" className="rounded-full" />
+            <span>
+              {lang === "ar" ? "تصميم وتطوير" : "Built by"}{" "}
+              <bdi className="font-bold text-white group-hover:text-red-500 transition-colors">BuglessCode</bdi>
+            </span>
+          </a>
         </div>
       </footer>
 
